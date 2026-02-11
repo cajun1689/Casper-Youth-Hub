@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casper Youth Hub - Survey Summary Report</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
+    background: #f0f2f5;
+    color: #1a1a1a;
+    line-height: 1.6;
+  }
+
+  @media print {
+    body { background: #fff; font-size: 10px; }
+    .no-print { display: none !important; }
+    .page-break { page-break-before: always; }
+    .card { break-inside: avoid; box-shadow: none !important; border: 1px solid #ddd; }
+    .quote-card { break-inside: avoid; }
+    .header { background: #2c3e50 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: letter; margin: 0.5in; }
+  }
+
+  .header {
+    background: linear-gradient(135deg, #1a252f 0%, #2c3e50 50%, #3498db 100%);
+    color: white;
+    padding: 40px 0;
+    text-align: center;
+  }
+
+  .header h1 { font-size: 36px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+  .header h2 { font-size: 18px; font-weight: 300; opacity: 0.9; margin-bottom: 20px; }
+  .header-meta { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; opacity: 0.85; font-size: 14px; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+
+  /* Key stats bar */
+  .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 30px; }
+  .stat-card { background: white; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-top: 4px solid #3498db; }
+  .stat-card .number { font-size: 36px; font-weight: 700; color: #2c3e50; line-height: 1.1; }
+  .stat-card .number.green { color: #27ae60; }
+  .stat-card .number.orange { color: #e67e22; }
+  .stat-card .number.blue { color: #3498db; }
+  .stat-card .number.red { color: #e74c3c; }
+  .stat-card .label { font-size: 12px; color: #7f8c8d; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+  /* Section headers */
+  .section-title {
+    font-size: 22px; font-weight: 700; color: #2c3e50;
+    margin: 35px 0 16px 0; padding-bottom: 8px;
+    border-bottom: 3px solid #3498db;
+  }
+
+  /* Cards */
+  .card {
+    background: white; border-radius: 12px; padding: 24px;
+    margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .card h3 { font-size: 16px; color: #2c3e50; margin-bottom: 16px; font-weight: 600; }
+  .card .subtitle { font-size: 13px; color: #7f8c8d; margin-top: -12px; margin-bottom: 16px; }
+
+  .chart-container { position: relative; width: 100%; }
+  .chart-container.small { height: 300px; }
+  .chart-container.medium { height: 400px; }
+  .chart-container.large { height: 500px; }
+  .chart-container.xlarge { height: 600px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+  /* Key takeaways */
+  .takeaway {
+    background: linear-gradient(135deg, #eaf2f8, #ebf5fb);
+    border-left: 4px solid #3498db; padding: 16px 20px;
+    border-radius: 0 8px 8px 0; margin: 12px 0; font-size: 14px;
+  }
+  .takeaway strong { color: #2c3e50; }
+  .takeaway-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 12px; margin: 16px 0; }
+
+  /* Quote cards */
+  .quotes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+
+  .quote-card {
+    background: #fafbfc;
+    border-left: 4px solid #3498db;
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #34495e;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .quote-card p {
+    margin: 0;
+    font-style: italic;
+  }
+
+  .quotes-section-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #5a6c7d;
+    margin: 20px 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .response-count {
+    display: inline-block;
+    background: #eaf2f8;
+    color: #2c3e50;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 8px;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center; padding: 30px; color: #95a5a6;
+    font-size: 12px; border-top: 1px solid #e0e0e0; margin-top: 40px;
+  }
+
+  @media (max-width: 768px) {
+    .grid-2, .grid-3, .quotes-grid { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .header h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Casper Youth Hub</h1>
+  <h2>Baseline Survey &mdash; Aggregate Summary Report</h2>
+  <div class="header-meta">
+    <span>117 Total Responses</span>
+    <span>Dec 2025 &ndash; Feb 2026</span>
+    <span>Anonymized Data</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ============ KEY STATISTICS ============ -->
+<div class="stats-bar">
+  <div class="stat-card">
+    <div class="number blue">117</div>
+    <div class="label">Total Responses</div>
+  </div>
+  <div class="stat-card">
+    <div class="number green">91%</div>
+    <div class="label">Have Trusted Adults</div>
+  </div>
+  <div class="stat-card">
+    <div class="number orange">47%</div>
+    <div class="label">Say Not Enough To Do</div>
+  </div>
+  <div class="stat-card">
+    <div class="number green">76%</div>
+    <div class="label">Have a Safe Place</div>
+  </div>
+  <div class="stat-card">
+    <div class="number blue">71</div>
+    <div class="label">Want to Get Involved</div>
+  </div>
+</div>
+
+<!-- ============ DEMOGRAPHICS ============ -->
+<h2 class="section-title">Demographics</h2>
+<div class="grid-2">
+  <div class="card">
+    <h3>Age Distribution</h3>
+    <div class="chart-container small"><canvas id="chartAge"></canvas></div>
+  </div>
+  <div class="card">
+    <h3>School Distribution</h3>
+    <div class="chart-container small"><canvas id="chartSchool"></canvas></div>
+  </div>
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h3>Where Youth Hang Out</h3>
+    <div class="chart-container small"><canvas id="chartHangout"></canvas></div>
+  </div>
+  <div class="card">
+    <h3>Have a Safe Place Besides Home or School?</h3>
+    <div class="chart-container small"><canvas id="chartSafe"></canvas></div>
+  </div>
+</div>
+
+<!-- ============ COMMUNITY BELONGING ============ -->
+<h2 class="section-title page-break">Community Belonging &amp; Safety</h2>
+<div class="card">
+  <h3>How Youth Feel About Their Community (Likert Scale Responses)</h3>
+  <div class="chart-container xlarge"><canvas id="chartLikert"></canvas></div>
+</div>
+<div class="takeaway-grid">
+  <div class="takeaway">
+    <strong>50%</strong> feel they belong in Casper (Agree or Strongly Agree), while <strong>18%</strong> disagree.
+  </div>
+  <div class="takeaway">
+    <strong>47%</strong> say there are <strong>not enough things for youth to do</strong> in Casper &mdash; the highest area of dissatisfaction.
+  </div>
+</div>
+
+<!-- NEW: What makes you feel safe and comfortable -->
+<div class="card">
+  <h3>What Makes Youth Feel Safe and Comfortable? (Themes) <span class="response-count">117 responses</span></h3>
+  <div class="chart-container medium"><canvas id="chartSafeThemes"></canvas></div>
+</div>
+<div class="card">
+  <h3>In Their Own Words: What Makes Youth Feel Safe &amp; Comfortable</h3>
+  <p class="subtitle">Selected anonymized quotes from survey responses</p>
+  <div class="quotes-grid">
+  <div class="quote-card" style="border-left-color: #27ae60;">
+    <p>&ldquo;Knowing I’m with people that won’t do something bad, as well as to be in a place where I know somebody and can find a way out of such place.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #27ae60;">
+    <p>&ldquo;My coworkers who have been awesome to me since I moved here a bit over a month ago, they are all adults but they feel like friends or some even remind me of an older sibling&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #27ae60;">
+    <p>&ldquo;What makes me feel safe and comfortable is puppies, my home, my family, and feeling like there is someone that cares about me.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #27ae60;">
+    <p>&ldquo;Being allowed to be unjudged for simple actions or life experiences, people being understanding of mistakes, people genuinely wanting me to improve and being clear about that.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #27ae60;">
+    <p>&ldquo;Being around people who I love and who love me makes me feel safe and comfortable. Being able to share joy and connection with those individuals makes me existence much better.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #27ae60;">
+    <p>&ldquo;Having others around me with similar experiences. It helps with knowing that I’m not the only one feeling a certain way.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #27ae60;">
+    <p>&ldquo;Having events for specific groups of people makes me feel safe to enjoy myself and know what kind of crowd I’m around.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #27ae60;">
+    <p>&ldquo;What makes me feel most comfortable is being surrounded by people I can trust: family, friends, mentors, etc.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #27ae60;">
+    <p>&ldquo;Being able to talk about whatever freely, being around others who can understand me or at least not judge me.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #27ae60;">
+    <p>&ldquo;Diversity, support and understanding environments or individuals who are respectful of others differences.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #27ae60;">
+    <p>&ldquo;My family and going somewhere where I know what I am going to be doing and where there are people my age.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #27ae60;">
+    <p>&ldquo;There is not much happening in the realm of crime, form my eyes. People although quite and sometimes rude, are decent folk. Also, I have never been followed home, harassed, or anything of the sort.&rdquo;</p>
+  </div>
+</div>
+</div>
+
+<!-- ============ ACTIVITIES & INTERESTS ============ -->
+<h2 class="section-title page-break">Activities, Interests &amp; Event Preferences</h2>
+
+<!-- NEW: Hobbies / Interests -->
+<div class="card">
+  <h3>What Youth Enjoy Outside of School/Work (Interests &amp; Hobbies)</h3>
+  <p class="subtitle">Themes extracted from open-ended responses &mdash; respondents often listed multiple interests</p>
+  <div class="chart-container large"><canvas id="chartHobbies"></canvas></div>
+</div>
+<div class="card">
+  <h3>In Their Own Words: What Youth Enjoy</h3>
+  <p class="subtitle">Selected anonymized quotes from survey responses</p>
+  <div class="quotes-grid">
+  <div class="quote-card" style="border-left-color: #9b59b6;">
+    <p>&ldquo;I love to dance and participate in other sports, as well as volunteer with disabled children around town. I also enjoy reading and hanging out with my friends.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #9b59b6;">
+    <p>&ldquo;I’ve recently been trying to read more, and understand how to save money and invest it for my future because big shocker, college is not free&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #9b59b6;">
+    <p>&ldquo;I enjoy spending time in nature and creative environments. Outside of school and work I look for fun interactive environments with opportunities for education in uncommon or useful skills.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #9b59b6;">
+    <p>&ldquo;I don’t really have time for anything other than work, it’s incredibly difficult to live on my own&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #9b59b6;">
+    <p>&ldquo;I personally enjoy outside of school/work is playing video games, baking, or going around town.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #9b59b6;">
+    <p>&ldquo;Sports (basketball, volleyball, soccer), shopping, reading, traveling, hiking/walking, art.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #9b59b6;">
+    <p>&ldquo;Lots of things, swimming, singing/dancing, drawing and coloring but mostly gaming 🤣&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #9b59b6;">
+    <p>&ldquo;I enjoy connecting with new people, adventuring, skateboarding, and the fine arts.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #9b59b6;">
+    <p>&ldquo;I enjoy wrestling and being competitive in that, hunting, fishing, and gaming.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #9b59b6;">
+    <p>&ldquo;I like roller skating, ice skating, crocheting, swing dancing, and embroidery&rdquo;</p>
+  </div>
+</div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h3>Preferred Extracurricular Event Type</h3>
+    <div class="chart-container small"><canvas id="chartEvents"></canvas></div>
+  </div>
+  <div class="card">
+    <h3>What Would Make Events Fun?</h3>
+    <div class="chart-container small"><canvas id="chartFun"></canvas></div>
+  </div>
+</div>
+
+<!-- ============ MENTAL HEALTH ============ -->
+<h2 class="section-title page-break">Mental Health</h2>
+
+<div class="card">
+  <h3>What Makes It Hard for Youth to Get Help? (Themes) <span class="response-count">116 responses</span></h3>
+  <div class="chart-container medium"><canvas id="chartHelpBarriers"></canvas></div>
+</div>
+<div class="card">
+  <h3>In Their Own Words: Barriers to Getting Help</h3>
+  <p class="subtitle">Selected anonymized quotes &mdash; these are the voices of Casper youth describing their real barriers</p>
+  <div class="quotes-grid">
+  <div class="quote-card" style="border-left-color: #e74c3c;">
+    <p>&ldquo;finding the right doctor who cares to dig deeper into your problem, but also finding the right therapist can be very challenging too. Its a waiting game&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #e74c3c;">
+    <p>&ldquo;The ability to talk, no one does so it is unlikely for someone to reach out, especially if they don’t have someone they are comfortable talking to&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #e74c3c;">
+    <p>&ldquo;I feel like it’s not taken very seriously in Wyoming, and I struggle to find things that help me cope when the real causes are completely out of my control!&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #e74c3c;">
+    <p>&ldquo;Lack of parent understanding/support. Reliance on parents for resources of help. Knowing help is available, but not having the motivation or &quot;guts&quot; to ask for it.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #e74c3c;">
+    <p>&ldquo;I feel like most people have a way of getting help for stress,anxiety, or depression the problem is more that people are not willing to reach out when they need it.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #e74c3c;">
+    <p>&ldquo;Being judged by peers, or fear of people not understanding. Also because they dont want people to think its &quot;just for attention&quot;&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #e74c3c;">
+    <p>&ldquo;fear is definitely the biggest. most are scared of judgement or how they’ll be treated after someone finds out. next is cost , usually therapy , meds and so on are expensive.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #e74c3c;">
+    <p>&ldquo;Social media makes it hard for people my age to get help because social media is always talking about thing to help yourself but the truth is that these thing never really help.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #e74c3c;">
+    <p>&ldquo;the struggles with people being like rude or just judgemental in the daily life. such as at school and on social media.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #e74c3c;">
+    <p>&ldquo;There is a general lack of information regarding how to get affordable help for people my age. The opinions are limited as to where we can reach out for quality, cost-effective care.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #e74c3c;">
+    <p>&ldquo;What makes it hard for people my age to get help for stress, anxiety, or depression, is mostly parents and society.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #e74c3c;">
+    <p>&ldquo;The cost, economys to crazy fr. That&#x27;s why most ppl fall back on addictions, they&#x27;re sometimes cheaper- sadly 😭🥲&rdquo;</p>
+  </div>
+</div>
+</div>
+
+<div class="card page-break">
+  <h3>Most Important Mental Health Topics (Selected by Respondents)</h3>
+  <div class="chart-container xlarge"><canvas id="chartMHTopics"></canvas></div>
+</div>
+
+<div class="card page-break">
+  <h3>Topics Missing from Mental Health Conversations</h3>
+  <div class="chart-container xlarge"><canvas id="chartMHMissing"></canvas></div>
+</div>
+
+<!-- ============ SESSION IDEAS ============ -->
+<h2 class="section-title page-break">Youth Session Ideas</h2>
+
+<div class="card">
+  <h3>If Youth Could Design One Session, What Would It Be About? (Themes) <span class="response-count">116 responses</span></h3>
+  <p class="subtitle">Topics youth want to explore, extracted from their open-ended suggestions</p>
+  <div class="chart-container large"><canvas id="chartSessionIdeas"></canvas></div>
+</div>
+<div class="card">
+  <h3>In Their Own Words: Youth Session Ideas</h3>
+  <p class="subtitle">Selected anonymized quotes showing what youth want to learn about and discuss</p>
+  <div class="quotes-grid">
+  <div class="quote-card" style="border-left-color: #3498db;">
+    <p>&ldquo;I would design one session about how much experiences and words really affect everyone, and that those things really change a person in all kinds of ways.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #3498db;">
+    <p>&ldquo;Probably focusing on the 12-14 female audience since some might not have mother figures and that&#x27;s around the age a female gets their first menstrual cycle&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #3498db;">
+    <p>&ldquo;Im not sure how to answer this, I don&#x27;t quite understand what&#x27;s being asked.. I think just what ive been talking about in my other responses..&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #3498db;">
+    <p>&ldquo;to talk with others about the way life is right now with the current government and how that ruling is taking away our future and that we have to make a change&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #3498db;">
+    <p>&ldquo;right now i would focus on trauma. many of our town has lost people to very fatal accidents over the past 5 years and haven’t had any way to source their grief&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #3498db;">
+    <p>&ldquo;It would be about building self-confidence and self-esteem. Wrestling has helped with this but I still struggle talking down about myself.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #3498db;">
+    <p>&ldquo;I have not been, so I wouldn&#x27;t have an idea. However I would probably use an active form RYLA called &quot;All in This Together&quot; to show how many problems we all share.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #3498db;">
+    <p>&ldquo;How to deal with bullies even if they are adults. I have seen some people being really mean to Hispanic kids in town and I think I’m too young to speak up to adults&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #3498db;">
+    <p>&ldquo;It would be about how societal normalities regarding mental health, sexuality, addiction, and acceptance causes depression and anxiety&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #3498db;">
+    <p>&ldquo;I am not sure off of the top of my head, I would need to think about it for a bit and know EXACTLY what this thing has to offer.&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #3498db;">
+    <p>&ldquo;Helping me figure out a safe way to help with my anxiety with any panic attacks and learning to be confident with who I am&rdquo;</p>
+  </div>
+  <div class="quote-card" style="border-left-color: #3498db;">
+    <p>&ldquo;If I could design one session myself I would like to have it focus on academics/school, and the anxieties that often come with that- especially in kids my age (high school years).&rdquo;</p>
+  </div>
+</div>
+</div>
+
+<!-- ============ YOUTH SUMMIT ============ -->
+<h2 class="section-title page-break">Youth Summit / Conference</h2>
+
+<div class="grid-2">
+  <div class="card">
+    <h3>How Youth Want to Help With the Conference</h3>
+    <div class="chart-container small"><canvas id="chartConfRoles"></canvas></div>
+  </div>
+  <div class="card">
+    <h3>Interested in Getting Involved?</h3>
+    <div class="chart-container small"><canvas id="chartInvolved"></canvas></div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h3>What Might Stop Youth From Attending?</h3>
+    <div class="chart-container medium"><canvas id="chartAttendBarriers"></canvas></div>
+  </div>
+  <div class="card">
+    <h3>Preferred Timing: School Year vs Summer?</h3>
+    <div class="chart-container small"><canvas id="chartTiming"></canvas></div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  Casper Youth Hub &mdash; Baseline Survey Summary Report &mdash; Generated February 2026<br>
+  All data anonymized. 117 responses analyzed.
+</div>
+
+<script>
+Chart.register(ChartDataLabels);
+Chart.defaults.font.family = "'Segoe UI', -apple-system, sans-serif";
+new Chart(document.getElementById('chartAge'), {
+  "type": "doughnut",
+  "data": {
+    "labels": [
+      "13-14",
+      "15-16",
+      "17-18",
+      "19-20"
+    ],
+    "datasets": [
+      {
+        "data": [
+          36,
+          41,
+          25,
+          15
+        ],
+        "backgroundColor": [
+          "#3498db",
+          "#2ecc71",
+          "#e74c3c",
+          "#f39c12"
+        ],
+        "borderColor": [
+          "rgba(255,255,255,0.8)",
+          "rgba(255,255,255,0.8)",
+          "rgba(255,255,255,0.8)",
+          "rgba(255,255,255,0.8)"
+        ],
+        "borderWidth": 2
+      }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "maintainAspectRatio": false,
+    "plugins": {
+      "title": {
+        "display": false,
+        "text": "",
+        "font": {
+          "size": 14,
+          "weight": "bold"
+        },
+        "color": "#2c3e50",
+        "padding": {
+          "bottom": 15
+        }
+      },
+      "legend": {
+        "display": true,
+        "position": "right",
+        "labels": {
+          "font": {
+            "size": 11
+          },
+          "padding": 8,
+          "boxWidth": 14
+        }
+      },
+      "datalabels": {
+        "display": true,
+        "color": "#fff",
+        "font": {
+          "weight": "bold",
+          "size": 11
+        },
+        "formatter": function(value, ctx) { let sum = ctx.dataset.data.reduce((a,b) => a+b, 0); let pct = Math.round(value/sum*100); return pct > 4 ? pct + "%" : ""; }
+      }
+    }
+  }
+});
+new Chart(document.getElementById('chartSchool'), {
+  "type": "bar",
+  "data": {
+    "labels": [
+      "Natrona County HS",
+      "Kelly Walsh HS",
+      "Centennial / CY",
+      "CCA / Calvary Academy",
+      "Not In School / Graduated",
+      "Casper College",
+      "Homeschool",
+      "Other",
+      "Alt. Programs",
+      "Online / Alt. School",
+      "Dean Morgan JHS"
+    ],
+    "datasets": [
+      {
+        "data": [
+          35,
+          31,
+          9,
+          9,
+          8,
+          6,
+          6,
+          4,
+          4,
+          3,
+          2
+        ],
+        "backgroundColor": [
+          "rgba(52, 152, 219, 0.8)",
+          "rgba(52, 152, 219, 0.8)",
+          "rgba(52, 152, 219, 0.8)",
+          "rgba(52, 152, 219, 0.8)",
+          "rgba(52, 152, 219, 0.8)",
+          "rgba(52, 152, 219, 0.8)",
+          "rgba(52, 152, 219, 0.8)",
+          "rgba(52, 152, 219, 0.8)",
+          "rgba(52, 152, 219, 0.8)",
+          "rgba(52, 152, 219, 0.8)",
+          "rgba(52, 152, 219, 0.8)"
+        ],
+        "borderColor": [
+          "rgba(52, 152, 219, 1)",
+          "rgba(52, 152, 219, 1)",
+          "rgba(52, 152, 219, 1)",
+          "rgba(52, 152, 219, 1)",
+          "rgba(52, 152, 219, 1)",
+          "rgba(52, 152, 219, 1)",
+          "rgba(52, 152, 219, 1)",
+          "rgba(52, 152, 219, 1)",
+          "rgba(52, 152, 219, 1)",
+          "rgba(52, 152, 219, 1)",
+          "rgba(52, 152, 219, 1)"
+        ],
+        "borderWidth": 1
+      }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "maintainAspectRatio": false,
+    "plugins": {
+      "title": {
+        "display": false,
+        "text": "",
+        "font": {
+          "size": 14,
+          "weight": "bold"
+        },
+        "color": "#2c3e50",
+        "padding": {
+          "bottom": 15
+        }
+      },
+      "legend": {
+        "display": false,
+        "position": "top",
+        "labels": {
+          "font": {
+            "size": 11
+          },
+          "padding": 8,
+          "boxWidth": 14
+        }
+      },
+      "datalabels": {
+        "display": true,
+        "color": "#2c3e50",
+        "font": {
+          "weight": "bold",
+          "size": 11
+        },
+        "formatter": function(value) { return value > 0 ? value : ""; }
+      }
+    },
+    "indexAxis": "y",
+    "scales": {
+      "y": {
+        "beginAtZero": true,
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "color": "rgba(0,0,0,0.05)"
+        }
+      },
+      "x": {
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "display": false
+        }
+      }
+    }
+  }
+});
+new Chart(document.getElementById('chartHangout'), {
+  "type": "doughnut",
+  "data": {
+    "labels": [
+      "Home",
+      "With Friends",
+      "Other",
+      "School",
+      "Stores / Mall"
+    ],
+    "datasets": [
+      {
+        "data": [
+          65,
+          45,
+          4,
+          2,
+          1
+        ],
+        "backgroundColor": [
+          "#3498db",
+          "#2ecc71",
+          "#e74c3c",
+          "#f39c12",
+          "#9b59b6"
+        ],
+        "borderColor": [
+          "rgba(255,255,255,0.8)",
+          "rgba(255,255,255,0.8)",
+          "rgba(255,255,255,0.8)",
+          "rgba(255,255,255,0.8)",
+          "rgba(255,255,255,0.8)"
+        ],
+        "borderWidth": 2
+      }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "maintainAspectRatio": false,
+    "plugins": {
+      "title": {
+        "display": false,
+        "text": "",
+        "font": {
+          "size": 14,
+          "weight": "bold"
+        },
+        "color": "#2c3e50",
+        "padding": {
+          "bottom": 15
+        }
+      },
+      "legend": {
+        "display": true,
+        "position": "right",
+        "labels": {
+          "font": {
+            "size": 11
+          },
+          "padding": 8,
+          "boxWidth": 14
+        }
+      },
+      "datalabels": {
+        "display": true,
+        "color": "#fff",
+        "font": {
+          "weight": "bold",
+          "size": 11
+        },
+        "formatter": function(value, ctx) { let sum = ctx.dataset.data.reduce((a,b) => a+b, 0); let pct = Math.round(value/sum*100); return pct > 4 ? pct + "%" : ""; }
+      }
+    }
+  }
+});
+new Chart(document.getElementById('chartSafe'), {
+  "type": "doughnut",
+  "data": {
+    "labels": [
+      "No",
+      "Yes",
+      "Other / Unsure"
+    ],
+    "datasets": [
+      {
+        "data": [
+          9,
+          89,
+          19
+        ],
+        "backgroundColor": [
+          "#e74c3c",
+          "#27ae60",
+          "#f39c12"
+        ],
+        "borderColor": [
+          "rgba(255,255,255,0.8)",
+          "rgba(255,255,255,0.8)",
+          "rgba(255,255,255,0.8)"
+        ],
+        "borderWidth": 2
+      }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "maintainAspectRatio": false,
+    "plugins": {
+      "title": {
+        "display": false,
+        "text": "",
+        "font": {
+          "size": 14,
+          "weight": "bold"
+        },
+        "color": "#2c3e50",
+        "padding": {
+          "bottom": 15
+        }
+      },
+      "legend": {
+        "display": true,
+        "position": "right",
+        "labels": {
+          "font": {
+            "size": 11
+          },
+          "padding": 8,
+          "boxWidth": 14
+        }
+      },
+      "datalabels": {
+        "display": true,
+        "color": "#fff",
+        "font": {
+          "weight": "bold",
+          "size": 11
+        },
+        "formatter": function(value, ctx) { let sum = ctx.dataset.data.reduce((a,b) => a+b, 0); let pct = Math.round(value/sum*100); return pct > 4 ? pct + "%" : ""; }
+      }
+    }
+  }
+});
+new Chart(document.getElementById('chartLikert'), {
+  "type": "bar",
+  "data": {
+    "labels": [
+      "Access youth events/programs",
+      "Be authentic self without judgment",
+      "Feel I belong in Casper",
+      "Enough things for youth to do",
+      "Have trusted adults in my life",
+      "Feel safe in my community",
+      "Feel accepted in my community"
+    ],
+    "datasets": [
+      {
+        "label": "Strongly Agree",
+        "data": [
+          23,
+          16,
+          22,
+          9,
+          69,
+          21,
+          22
+        ],
+        "backgroundColor": "rgba(39,174,96,0.85)",
+        "borderColor": "#27ae60",
+        "borderWidth": 1
+      },
+      {
+        "label": "Agree",
+        "data": [
+          42,
+          37,
+          36,
+          22,
+          38,
+          44,
+          44
+        ],
+        "backgroundColor": "rgba(46,204,113,0.85)",
+        "borderColor": "#2ecc71",
+        "borderWidth": 1
+      },
+      {
+        "label": "Neutral",
+        "data": [
+          40,
+          43,
+          38,
+          31,
+          9,
+          35,
+          36
+        ],
+        "backgroundColor": "rgba(243,156,18,0.85)",
+        "borderColor": "#f39c12",
+        "borderWidth": 1
+      },
+      {
+        "label": "Disagree",
+        "data": [
+          5,
+          13,
+          16,
+          34,
+          0,
+          14,
+          8
+        ],
+        "backgroundColor": "rgba(230,126,34,0.85)",
+        "borderColor": "#e67e22",
+        "borderWidth": 1
+      },
+      {
+        "label": "Strongly Disagree",
+        "data": [
+          6,
+          8,
+          5,
+          21,
+          1,
+          3,
+          7
+        ],
+        "backgroundColor": "rgba(231,76,60,0.85)",
+        "borderColor": "#e74c3c",
+        "borderWidth": 1
+      }
+    ]
+  },
+  "options": {
+    "indexAxis": "y",
+    "responsive": true,
+    "maintainAspectRatio": false,
+    "plugins": {
+      "title": {
+        "display": false,
+        "text": "",
+        "font": {
+          "size": 14,
+          "weight": "bold"
+        },
+        "color": "#2c3e50",
+        "padding": {
+          "bottom": 15
+        }
+      },
+      "legend": {
+        "position": "top",
+        "labels": {
+          "font": {
+            "size": 11
+          },
+          "padding": 10,
+          "boxWidth": 14
+        }
+      },
+      "datalabels": {
+        "display": function(ctx) { return ctx.dataset.data[ctx.dataIndex] > 3; },
+        "color": "#fff",
+        "font": {
+          "weight": "bold",
+          "size": 10
+        },
+        "formatter": function(value) { return value > 3 ? value : ""; }
+      }
+    },
+    "scales": {
+      "x": {
+        "stacked": true,
+        "beginAtZero": true,
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "color": "rgba(0,0,0,0.05)"
+        }
+      },
+      "y": {
+        "stacked": true,
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "display": false
+        }
+      }
+    }
+  }
+});
+new Chart(document.getElementById('chartSafeThemes'), {
+  "type": "bar",
+  "data": {
+    "labels": [
+      "Friends / People I trust",
+      "Family",
+      "No judgment / Acceptance",
+      "Physical safety / Community",
+      "Being listened to / Understood",
+      "Activities / Having fun",
+      "Pets / Animals",
+      "Nature / Quiet places"
+    ],
+    "datasets": [
+      {
+        "data": [
+          46,
+          38,
+          21,
+          15,
+          13,
+          6,
+          6,
+          4
+        ],
+        "backgroundColor": [
+          "rgba(39,174,96,0.75)",
+          "rgba(39,174,96,0.75)",
+          "rgba(39,174,96,0.75)",
+          "rgba(39,174,96,0.75)",
+          "rgba(39,174,96,0.75)",
+          "rgba(39,174,96,0.75)",
+          "rgba(39,174,96,0.75)",
+          "rgba(39,174,96,0.75)"
+        ],
+        "borderColor": [
+          "rgba(39,174,96,0.75)",
+          "rgba(39,174,96,0.75)",
+          "rgba(39,174,96,0.75)",
+          "rgba(39,174,96,0.75)",
+          "rgba(39,174,96,0.75)",
+          "rgba(39,174,96,0.75)",
+          "rgba(39,174,96,0.75)",
+          "rgba(39,174,96,0.75)"
+        ],
+        "borderWidth": 1
+      }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "maintainAspectRatio": false,
+    "plugins": {
+      "title": {
+        "display": false,
+        "text": "",
+        "font": {
+          "size": 14,
+          "weight": "bold"
+        },
+        "color": "#2c3e50",
+        "padding": {
+          "bottom": 15
+        }
+      },
+      "legend": {
+        "display": false,
+        "position": "top",
+        "labels": {
+          "font": {
+            "size": 11
+          },
+          "padding": 8,
+          "boxWidth": 14
+        }
+      },
+      "datalabels": {
+        "display": true,
+        "color": "#2c3e50",
+        "font": {
+          "weight": "bold",
+          "size": 11
+        },
+        "formatter": function(value) { return value > 0 ? value : ""; }
+      }
+    },
+    "indexAxis": "y",
+    "scales": {
+      "y": {
+        "beginAtZero": true,
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "color": "rgba(0,0,0,0.05)"
+        }
+      },
+      "x": {
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "display": false
+        }
+      }
+    }
+  }
+});
+new Chart(document.getElementById('chartHobbies'), {
+  "type": "bar",
+  "data": {
+    "labels": [
+      "Sports / Athletics",
+      "Friends / Socializing",
+      "Art / Drawing / Crafts",
+      "Gaming / Video Games",
+      "Music",
+      "Reading / Writing",
+      "Outdoors / Nature",
+      "Family Time",
+      "Pets / Animals",
+      "Theater / Performing Arts",
+      "Cars / Mechanical",
+      "Cooking / Baking",
+      "Movies / TV",
+      "Shopping"
+    ],
+    "datasets": [
+      {
+        "data": [
+          49,
+          30,
+          26,
+          24,
+          20,
+          16,
+          14,
+          8,
+          7,
+          6,
+          5,
+          4,
+          4,
+          2
+        ],
+        "backgroundColor": [
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)"
+        ],
+        "borderColor": [
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)"
+        ],
+        "borderWidth": 1
+      }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "maintainAspectRatio": false,
+    "plugins": {
+      "title": {
+        "display": false,
+        "text": "",
+        "font": {
+          "size": 14,
+          "weight": "bold"
+        },
+        "color": "#2c3e50",
+        "padding": {
+          "bottom": 15
+        }
+      },
+      "legend": {
+        "display": false,
+        "position": "top",
+        "labels": {
+          "font": {
+            "size": 11
+          },
+          "padding": 8,
+          "boxWidth": 14
+        }
+      },
+      "datalabels": {
+        "display": true,
+        "color": "#2c3e50",
+        "font": {
+          "weight": "bold",
+          "size": 11
+        },
+        "formatter": function(value) { return value > 0 ? value : ""; }
+      }
+    },
+    "indexAxis": "y",
+    "scales": {
+      "y": {
+        "beginAtZero": true,
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "color": "rgba(0,0,0,0.05)"
+        }
+      },
+      "x": {
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "display": false
+        }
+      }
+    }
+  }
+});
+new Chart(document.getElementById('chartEvents'), {
+  "type": "doughnut",
+  "data": {
+    "labels": [
+      "Sports / Competition",
+      "Arts / Crafts / Creative",
+      "Food / Culinary",
+      "Other",
+      "All / Multiple"
+    ],
+    "datasets": [
+      {
+        "data": [
+          56,
+          42,
+          11,
+          6,
+          2
+        ],
+        "backgroundColor": [
+          "#3498db",
+          "#2ecc71",
+          "#e74c3c",
+          "#f39c12",
+          "#9b59b6"
+        ],
+        "borderColor": [
+          "rgba(255,255,255,0.8)",
+          "rgba(255,255,255,0.8)",
+          "rgba(255,255,255,0.8)",
+          "rgba(255,255,255,0.8)",
+          "rgba(255,255,255,0.8)"
+        ],
+        "borderWidth": 2
+      }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "maintainAspectRatio": false,
+    "plugins": {
+      "title": {
+        "display": false,
+        "text": "",
+        "font": {
+          "size": 14,
+          "weight": "bold"
+        },
+        "color": "#2c3e50",
+        "padding": {
+          "bottom": 15
+        }
+      },
+      "legend": {
+        "display": true,
+        "position": "right",
+        "labels": {
+          "font": {
+            "size": 11
+          },
+          "padding": 8,
+          "boxWidth": 14
+        }
+      },
+      "datalabels": {
+        "display": true,
+        "color": "#fff",
+        "font": {
+          "weight": "bold",
+          "size": 11
+        },
+        "formatter": function(value, ctx) { let sum = ctx.dataset.data.reduce((a,b) => a+b, 0); let pct = Math.round(value/sum*100); return pct > 4 ? pct + "%" : ""; }
+      }
+    }
+  }
+});
+new Chart(document.getElementById('chartFun'), {
+  "type": "bar",
+  "data": {
+    "labels": [
+      "Interactive Activities",
+      "Food",
+      "Music",
+      "Art",
+      "Social Media Challenges"
+    ],
+    "datasets": [
+      {
+        "data": [
+          84,
+          84,
+          74,
+          51,
+          40
+        ],
+        "backgroundColor": [
+          "rgba(52, 152, 219, 0.8)",
+          "rgba(52, 152, 219, 0.8)",
+          "rgba(52, 152, 219, 0.8)",
+          "rgba(52, 152, 219, 0.8)",
+          "rgba(52, 152, 219, 0.8)"
+        ],
+        "borderColor": [
+          "rgba(52, 152, 219, 1)",
+          "rgba(52, 152, 219, 1)",
+          "rgba(52, 152, 219, 1)",
+          "rgba(52, 152, 219, 1)",
+          "rgba(52, 152, 219, 1)"
+        ],
+        "borderWidth": 1
+      }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "maintainAspectRatio": false,
+    "plugins": {
+      "title": {
+        "display": false,
+        "text": "",
+        "font": {
+          "size": 14,
+          "weight": "bold"
+        },
+        "color": "#2c3e50",
+        "padding": {
+          "bottom": 15
+        }
+      },
+      "legend": {
+        "display": false,
+        "position": "top",
+        "labels": {
+          "font": {
+            "size": 11
+          },
+          "padding": 8,
+          "boxWidth": 14
+        }
+      },
+      "datalabels": {
+        "display": true,
+        "color": "#2c3e50",
+        "font": {
+          "weight": "bold",
+          "size": 11
+        },
+        "formatter": function(value) { return value > 0 ? value : ""; }
+      }
+    },
+    "indexAxis": "x",
+    "scales": {
+      "x": {
+        "beginAtZero": true,
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "color": "rgba(0,0,0,0.05)"
+        }
+      },
+      "y": {
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "display": false
+        }
+      }
+    }
+  }
+});
+new Chart(document.getElementById('chartHelpBarriers'), {
+  "type": "bar",
+  "data": {
+    "labels": [
+      "Fear of judgment / Stigma",
+      "Fear of talking / Opening up",
+      "Don't know how / Lack of resources",
+      "Other",
+      "Parents / Family issues",
+      "Cost / Financial barriers",
+      "School pressure / Academics",
+      "Lack of trust",
+      "Privacy concerns"
+    ],
+    "datasets": [
+      {
+        "data": [
+          37,
+          35,
+          26,
+          21,
+          20,
+          13,
+          11,
+          9,
+          2
+        ],
+        "backgroundColor": [
+          "rgba(231,76,60,0.75)",
+          "rgba(231,76,60,0.75)",
+          "rgba(231,76,60,0.75)",
+          "rgba(231,76,60,0.75)",
+          "rgba(231,76,60,0.75)",
+          "rgba(231,76,60,0.75)",
+          "rgba(231,76,60,0.75)",
+          "rgba(231,76,60,0.75)",
+          "rgba(231,76,60,0.75)"
+        ],
+        "borderColor": [
+          "rgba(231,76,60,0.75)",
+          "rgba(231,76,60,0.75)",
+          "rgba(231,76,60,0.75)",
+          "rgba(231,76,60,0.75)",
+          "rgba(231,76,60,0.75)",
+          "rgba(231,76,60,0.75)",
+          "rgba(231,76,60,0.75)",
+          "rgba(231,76,60,0.75)",
+          "rgba(231,76,60,0.75)"
+        ],
+        "borderWidth": 1
+      }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "maintainAspectRatio": false,
+    "plugins": {
+      "title": {
+        "display": false,
+        "text": "",
+        "font": {
+          "size": 14,
+          "weight": "bold"
+        },
+        "color": "#2c3e50",
+        "padding": {
+          "bottom": 15
+        }
+      },
+      "legend": {
+        "display": false,
+        "position": "top",
+        "labels": {
+          "font": {
+            "size": 11
+          },
+          "padding": 8,
+          "boxWidth": 14
+        }
+      },
+      "datalabels": {
+        "display": true,
+        "color": "#2c3e50",
+        "font": {
+          "weight": "bold",
+          "size": 11
+        },
+        "formatter": function(value) { return value > 0 ? value : ""; }
+      }
+    },
+    "indexAxis": "y",
+    "scales": {
+      "y": {
+        "beginAtZero": true,
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "color": "rgba(0,0,0,0.05)"
+        }
+      },
+      "x": {
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "display": false
+        }
+      }
+    }
+  }
+});
+new Chart(document.getElementById('chartMHTopics'), {
+  "type": "bar",
+  "data": {
+    "labels": [
+      "Anxiety",
+      "Depression",
+      "Body image & eating",
+      "My future",
+      "Suicide",
+      "Self esteem",
+      "Confidence",
+      "Bullying",
+      "Self harm (cutting",
+      "burning)",
+      "Making my life the way I want it to be",
+      "Academics/school",
+      "Family problems",
+      "Connecting to others & belonging",
+      "Social media & technology",
+      "Physical health",
+      "Sleep issues",
+      "Societal issues",
+      "Substance use",
+      "Anger",
+      "Trauma",
+      "Friend problems",
+      "Gender sexual identity",
+      "Faith or challenges with faith",
+      "Violence among peers"
+    ],
+    "datasets": [
+      {
+        "data": [
+          84,
+          79,
+          72,
+          69,
+          68,
+          65,
+          61,
+          58,
+          55,
+          55,
+          53,
+          53,
+          52,
+          51,
+          50,
+          49,
+          49,
+          46,
+          45,
+          39,
+          39,
+          35,
+          30,
+          29,
+          1
+        ],
+        "backgroundColor": [
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)"
+        ],
+        "borderColor": [
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)"
+        ],
+        "borderWidth": 1
+      }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "maintainAspectRatio": false,
+    "plugins": {
+      "title": {
+        "display": false,
+        "text": "",
+        "font": {
+          "size": 14,
+          "weight": "bold"
+        },
+        "color": "#2c3e50",
+        "padding": {
+          "bottom": 15
+        }
+      },
+      "legend": {
+        "display": false,
+        "position": "top",
+        "labels": {
+          "font": {
+            "size": 11
+          },
+          "padding": 8,
+          "boxWidth": 14
+        }
+      },
+      "datalabels": {
+        "display": true,
+        "color": "#2c3e50",
+        "font": {
+          "weight": "bold",
+          "size": 11
+        },
+        "formatter": function(value) { return value > 0 ? value : ""; }
+      }
+    },
+    "indexAxis": "y",
+    "scales": {
+      "y": {
+        "beginAtZero": true,
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "color": "rgba(0,0,0,0.05)"
+        }
+      },
+      "x": {
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "display": false
+        }
+      }
+    }
+  }
+});
+new Chart(document.getElementById('chartMHMissing'), {
+  "type": "bar",
+  "data": {
+    "labels": [
+      "Body image & eating",
+      "Sleep issues",
+      "Societal issues",
+      "Academics/school",
+      "Faith or challenges with faith",
+      "Substance use",
+      "Connecting to others & belonging",
+      "Self esteem",
+      "Confidence",
+      "Making my life the way I want it to be",
+      "Self harm (cutting",
+      "burning)",
+      "anxiety",
+      "Social media & technology",
+      "Friend problems",
+      "Trauma",
+      "Physical health",
+      "Family problems",
+      "Suicide",
+      "Bullying",
+      "Anger",
+      "My future",
+      "Gender sexual identity",
+      "Depression",
+      "Derealization"
+    ],
+    "datasets": [
+      {
+        "data": [
+          56,
+          44,
+          44,
+          42,
+          39,
+          39,
+          38,
+          38,
+          36,
+          34,
+          33,
+          33,
+          32,
+          31,
+          31,
+          31,
+          30,
+          30,
+          27,
+          27,
+          27,
+          26,
+          25,
+          24,
+          1
+        ],
+        "backgroundColor": [
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)"
+        ],
+        "borderColor": [
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)",
+          "rgba(155,89,182,0.75)"
+        ],
+        "borderWidth": 1
+      }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "maintainAspectRatio": false,
+    "plugins": {
+      "title": {
+        "display": false,
+        "text": "",
+        "font": {
+          "size": 14,
+          "weight": "bold"
+        },
+        "color": "#2c3e50",
+        "padding": {
+          "bottom": 15
+        }
+      },
+      "legend": {
+        "display": false,
+        "position": "top",
+        "labels": {
+          "font": {
+            "size": 11
+          },
+          "padding": 8,
+          "boxWidth": 14
+        }
+      },
+      "datalabels": {
+        "display": true,
+        "color": "#2c3e50",
+        "font": {
+          "weight": "bold",
+          "size": 11
+        },
+        "formatter": function(value) { return value > 0 ? value : ""; }
+      }
+    },
+    "indexAxis": "y",
+    "scales": {
+      "y": {
+        "beginAtZero": true,
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "color": "rgba(0,0,0,0.05)"
+        }
+      },
+      "x": {
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "display": false
+        }
+      }
+    }
+  }
+});
+new Chart(document.getElementById('chartSessionIdeas'), {
+  "type": "bar",
+  "data": {
+    "labels": [
+      "Other",
+      "Self-esteem / Confidence / Body image",
+      "Sleep / Physical health",
+      "Anxiety / Stress management",
+      "Depression / Mental health awareness",
+      "Community / Belonging / Connection",
+      "School / Academic pressure",
+      "Family / Relationship issues",
+      "Substance use / Addiction",
+      "Art / Creative expression",
+      "Coping skills / Routines",
+      "Being yourself / Authenticity",
+      "Future planning / Careers",
+      "Trauma / Grief / Loss",
+      "Faith / Spirituality",
+      "Self-harm / Suicide awareness"
+    ],
+    "datasets": [
+      {
+        "data": [
+          31,
+          14,
+          14,
+          12,
+          11,
+          10,
+          9,
+          7,
+          6,
+          5,
+          4,
+          4,
+          4,
+          3,
+          2,
+          2
+        ],
+        "backgroundColor": [
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)"
+        ],
+        "borderColor": [
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)",
+          "rgba(52,152,219,0.75)"
+        ],
+        "borderWidth": 1
+      }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "maintainAspectRatio": false,
+    "plugins": {
+      "title": {
+        "display": false,
+        "text": "",
+        "font": {
+          "size": 14,
+          "weight": "bold"
+        },
+        "color": "#2c3e50",
+        "padding": {
+          "bottom": 15
+        }
+      },
+      "legend": {
+        "display": false,
+        "position": "top",
+        "labels": {
+          "font": {
+            "size": 11
+          },
+          "padding": 8,
+          "boxWidth": 14
+        }
+      },
+      "datalabels": {
+        "display": true,
+        "color": "#2c3e50",
+        "font": {
+          "weight": "bold",
+          "size": 11
+        },
+        "formatter": function(value) { return value > 0 ? value : ""; }
+      }
+    },
+    "indexAxis": "y",
+    "scales": {
+      "y": {
+        "beginAtZero": true,
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "color": "rgba(0,0,0,0.05)"
+        }
+      },
+      "x": {
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "display": false
+        }
+      }
+    }
+  }
+});
+new Chart(document.getElementById('chartConfRoles'), {
+  "type": "bar",
+  "data": {
+    "labels": [
+      "Planning",
+      "Creating Activities",
+      "Promoting the Event",
+      "Leading Sessions",
+      "Youth-Led (Provide Support)"
+    ],
+    "datasets": [
+      {
+        "data": [
+          60,
+          55,
+          39,
+          38,
+          36
+        ],
+        "backgroundColor": [
+          "rgba(52, 152, 219, 0.8)",
+          "rgba(52, 152, 219, 0.8)",
+          "rgba(52, 152, 219, 0.8)",
+          "rgba(52, 152, 219, 0.8)",
+          "rgba(52, 152, 219, 0.8)"
+        ],
+        "borderColor": [
+          "rgba(52, 152, 219, 1)",
+          "rgba(52, 152, 219, 1)",
+          "rgba(52, 152, 219, 1)",
+          "rgba(52, 152, 219, 1)",
+          "rgba(52, 152, 219, 1)"
+        ],
+        "borderWidth": 1
+      }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "maintainAspectRatio": false,
+    "plugins": {
+      "title": {
+        "display": false,
+        "text": "",
+        "font": {
+          "size": 14,
+          "weight": "bold"
+        },
+        "color": "#2c3e50",
+        "padding": {
+          "bottom": 15
+        }
+      },
+      "legend": {
+        "display": false,
+        "position": "top",
+        "labels": {
+          "font": {
+            "size": 11
+          },
+          "padding": 8,
+          "boxWidth": 14
+        }
+      },
+      "datalabels": {
+        "display": true,
+        "color": "#2c3e50",
+        "font": {
+          "weight": "bold",
+          "size": 11
+        },
+        "formatter": function(value) { return value > 0 ? value : ""; }
+      }
+    },
+    "indexAxis": "y",
+    "scales": {
+      "y": {
+        "beginAtZero": true,
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "color": "rgba(0,0,0,0.05)"
+        }
+      },
+      "x": {
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "display": false
+        }
+      }
+    }
+  }
+});
+new Chart(document.getElementById('chartInvolved'), {
+  "type": "doughnut",
+  "data": {
+    "labels": [
+      "No Response",
+      "Yes",
+      "No"
+    ],
+    "datasets": [
+      {
+        "data": [
+          1,
+          71,
+          45
+        ],
+        "backgroundColor": [
+          "#95a5a6",
+          "#27ae60",
+          "#e74c3c"
+        ],
+        "borderColor": [
+          "rgba(255,255,255,0.8)",
+          "rgba(255,255,255,0.8)",
+          "rgba(255,255,255,0.8)"
+        ],
+        "borderWidth": 2
+      }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "maintainAspectRatio": false,
+    "plugins": {
+      "title": {
+        "display": false,
+        "text": "",
+        "font": {
+          "size": 14,
+          "weight": "bold"
+        },
+        "color": "#2c3e50",
+        "padding": {
+          "bottom": 15
+        }
+      },
+      "legend": {
+        "display": true,
+        "position": "right",
+        "labels": {
+          "font": {
+            "size": 11
+          },
+          "padding": 8,
+          "boxWidth": 14
+        }
+      },
+      "datalabels": {
+        "display": true,
+        "color": "#fff",
+        "font": {
+          "weight": "bold",
+          "size": 11
+        },
+        "formatter": function(value, ctx) { let sum = ctx.dataset.data.reduce((a,b) => a+b, 0); let pct = Math.round(value/sum*100); return pct > 4 ? pct + "%" : ""; }
+      }
+    }
+  }
+});
+new Chart(document.getElementById('chartAttendBarriers'), {
+  "type": "bar",
+  "data": {
+    "labels": [
+      "Other",
+      "Fear / Anxiety",
+      "Fear of judgment",
+      "Transportation",
+      "Time / Schedule conflicts",
+      "Social anxiety / Not knowing people",
+      "Peer pressure / Bullying",
+      "Cost / Money",
+      "Boring / Not engaging",
+      "Lack of awareness",
+      "Family / Parents"
+    ],
+    "datasets": [
+      {
+        "data": [
+          29,
+          29,
+          23,
+          21,
+          17,
+          15,
+          11,
+          9,
+          9,
+          7,
+          5
+        ],
+        "backgroundColor": [
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)"
+        ],
+        "borderColor": [
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)",
+          "rgba(230,126,34,0.75)"
+        ],
+        "borderWidth": 1
+      }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "maintainAspectRatio": false,
+    "plugins": {
+      "title": {
+        "display": false,
+        "text": "",
+        "font": {
+          "size": 14,
+          "weight": "bold"
+        },
+        "color": "#2c3e50",
+        "padding": {
+          "bottom": 15
+        }
+      },
+      "legend": {
+        "display": false,
+        "position": "top",
+        "labels": {
+          "font": {
+            "size": 11
+          },
+          "padding": 8,
+          "boxWidth": 14
+        }
+      },
+      "datalabels": {
+        "display": true,
+        "color": "#2c3e50",
+        "font": {
+          "weight": "bold",
+          "size": 11
+        },
+        "formatter": function(value) { return value > 0 ? value : ""; }
+      }
+    },
+    "indexAxis": "y",
+    "scales": {
+      "y": {
+        "beginAtZero": true,
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "color": "rgba(0,0,0,0.05)"
+        }
+      },
+      "x": {
+        "ticks": {
+          "font": {
+            "size": 11
+          }
+        },
+        "grid": {
+          "display": false
+        }
+      }
+    }
+  }
+});
+new Chart(document.getElementById('chartTiming'), {
+  "type": "doughnut",
+  "data": {
+    "labels": [
+      "No Response",
+      "Yes",
+      "No",
+      "School Year",
+      "Summer Break"
+    ],
+    "datasets": [
+      {
+        "data": [
+          1,
+          30,
+          16,
+          28,
+          42
+        ],
+        "backgroundColor": [
+          "#95a5a6",
+          "#27ae60",
+          "#e74c3c",
+          "#3498db",
+          "#f39c12"
+        ],
+        "borderColor": [
+          "rgba(255,255,255,0.8)",
+          "rgba(255,255,255,0.8)",
+          "rgba(255,255,255,0.8)",
+          "rgba(255,255,255,0.8)",
+          "rgba(255,255,255,0.8)"
+        ],
+        "borderWidth": 2
+      }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "maintainAspectRatio": false,
+    "plugins": {
+      "title": {
+        "display": false,
+        "text": "",
+        "font": {
+          "size": 14,
+          "weight": "bold"
+        },
+        "color": "#2c3e50",
+        "padding": {
+          "bottom": 15
+        }
+      },
+      "legend": {
+        "display": true,
+        "position": "right",
+        "labels": {
+          "font": {
+            "size": 11
+          },
+          "padding": 8,
+          "boxWidth": 14
+        }
+      },
+      "datalabels": {
+        "display": true,
+        "color": "#fff",
+        "font": {
+          "weight": "bold",
+          "size": 11
+        },
+        "formatter": function(value, ctx) { let sum = ctx.dataset.data.reduce((a,b) => a+b, 0); let pct = Math.round(value/sum*100); return pct > 4 ? pct + "%" : ""; }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>

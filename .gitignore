@@ -1,0 +1,6 @@
+# Raw survey data contains PII (names, phone numbers, emails)
+# Do NOT commit this file to a public repo
+*.csv
+
+# macOS
+.DS_Store
